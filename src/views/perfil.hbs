@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil Usuario</title>
+    <link rel="stylesheet" href="../views/style/perfil.css">
+</head>
+<body>
+
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+
+
+<div class="contenido">
+    <h1>Datos personales</h1>
+    <div class="card">
+        <p>Nombre: <span id="Nombre"></span></p>
+        <p>Apellidos: <span id="Apellidos"></span></p>
+        <p>Edad: <span id="Edad"></span></p>
+        <p>Celular: <span id="Celular"></span></p>
+        <p>Correo: <span id="Correo"></span></p>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+
+    const userId = localStorage.getItem('userId');
+
+    if (!userId) {
+        alert('No has iniciado sesión');
+        window.location.href = 'login.hbs';
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:3000/api/datosUsuario/${userId}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || 'Error al obtener datos');
+            return;
+        }
+
+        document.getElementById('Nombre').textContent = data.Nombre;
+        document.getElementById('Apellidos').textContent = data.Apellidos;
+        document.getElementById('Edad').textContent = data.Edad;
+        document.getElementById('Celular').textContent = data.Celular;
+        document.getElementById('Correo').textContent = data.Correo;
+
+    } catch (error) {
+        console.error(error);
+        alert('Error de conexión');
+    }
+});
+
+// menú
+document.getElementById('menu-toggle').addEventListener('click', () => {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="../views/style/formulario.css">
+
+
+</head>
+
+<body>  
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+
+<form id="form">
+    <h1>Formulario</h1>
+    <label for="Comentario">Comentario</label><br>
+    <textarea name="Comentario" id="Comentario" placeholder="Ingrese su comentario" required></textarea><br><br>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<script>
+// menú
+document.getElementById('menu-toggle').addEventListener('click', () => {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+// FORMULARIO
+document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const idUsuario = localStorage.getItem('userId');
+    if (!idUsuario) {
+        alert('Usuario no autenticado');
+        return;
+    }
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        const response = await fetch(`/api/formulario/${idUsuario}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.error || 'Error al mandar el formulario');
+            return;
+        }
+
+        alert(result.mensaje);
+        e.target.reset();
+
+    } catch (error) {
+        alert('Error de conexión con el servidor');
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>

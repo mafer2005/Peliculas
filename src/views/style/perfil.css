@@ -1,0 +1,94 @@
+body{
+    min-height: 100vh;
+    margin: 0;
+    background-image: url(../imagenes1/26.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(1,154,1, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow:0 4px 20px rgba(0,0,0, 0.3);
+}
+
+.contenido{
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1{
+    color: rgb(0,94,0);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-align: center;
+    font-size: 60px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.card{
+    background: rgba(0, 0,0, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0, 0.5);
+    padding: 4rem;
+    max-width: 380px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+}
+
+p{
+    font-size: 26px;
+    margin-top: 22px;
+    margin-top: 10px;
+}
+
+.menu-container{
+    position: relative;
+}
+
+.menu-toggle{
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#menu{
+    position: absolute;
+    top: 45px;
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 11;
+}
+
+#menu li{
+    margin: 10px 0;
+}
+
+#menu li a{
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#menu li a:hover{
+    background-color: #065f46;
+    color: white;
+}

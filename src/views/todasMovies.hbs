@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Películas</title>
+    
+    <link rel="stylesheet" href="../views/style/peliculas.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav class="navbar animate__animated animate__fadeInDown animate__slow">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/login">Salir</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <div data-aos="zoom-in" data-aos-duration="2000">
+        <h1 class="animate__animated animate__slower">BIENVENIDO</h1>
+    </div>
+</header>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<h1>Películas</h1>
+
+<form id="filtros">
+    <label>Título</label>
+    <input type="text" id="titulo">
+    <button type="submit">Buscar</button>
+    <button type="button" id="limpiar">Limpiar</button>
+</form>
+
+<hr>
+
+<div id="lista-peliculas"></div>
+
+<script>
+AOS.init();
+
+particlesJS("particles-js", {
+    "particles": {
+        "number": { "value": 90, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#0e5204" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5 },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#127804", "opacity": 0.4, "width": 1 },
+        "move": { "enable": true, "speed": 2}
+    },
+    "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+            onhover: { enable: false },
+            onclick: { enable: false },
+            "resize": true
+        }
+    },
+    retina_detect: true
+});
+
+document.getElementById('menu-toggle').onclick = () => {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    cargarPeliculas({});
+});
+
+document.getElementById('filtros').addEventListener('submit', e => {
+    e.preventDefault();
+    cargarPeliculas({
+        titulo: document.getElementById('titulo').value
+    });
+});
+
+document.getElementById('limpiar').onclick = () => {
+    document.getElementById('titulo').value = '';
+    cargarPeliculas({});
+};
+
+async function cargarPeliculas(filtros) {
+    const params = new URLSearchParams(filtros).toString();
+    const res = await fetch(`http://localhost:3000/api/movies?${params}`);
+    const peliculas = await res.json();
+    mostrarPeliculas(peliculas);
+}
+
+function mostrarPeliculas(peliculas){
+    const contenedor = document.getElementById("lista-peliculas");
+    contenedor.innerHTML = '';
+
+    peliculas.forEach(p => {
+        contenedor.innerHTML += `
+            <div style="border:1px solid #ccc; padding:10px; margin:10px">
+                <h3>${p.titulo}</h3>
+                ${p.poster ? `<img src="${p.poster}" width="150">` : ''}
+                <p>${p.descripcion || 'Sin descripción'}</p>
+                <p><b>Precio:</b> $${p.precio}</p>
+
+                <button onclick="agregarCarrito(
+                    '${p.id}',
+                    '${p.titulo.replace(/'/g, "\\'")}',
+                    '${p.poster}',
+                    ${p.precio}
+                )">
+                    Agregar al carrito
+                </button>
+        
+                <p class="links">
+                    <a href="/detalles?id=${p.id}">Detalles</a> |
+                    <a href="/estadisticas?id=${p.id}">Estadísticas</a> |
+                    <a href="/actores?id=${p.id}">Actores</a> |
+                    <a href="/trailer?id=${p.id}">Trailer</a>
+                </p>
+
+
+        </div>
+        `;
+    });
+}
+
+async function agregarCarrito(idMovie, titulo, poster, precio){
+    const userId = localStorage.getItem('userId');
+
+    await fetch(`http://localhost:3000/api/agregarCarrito/${userId}`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            idMovie,
+            titulo,
+            poster,
+            precio
+        })
+    });
+
+    alert('Agregado al carrito');
+}
+</script>
+
+</body>
+</html>

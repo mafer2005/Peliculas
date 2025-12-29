@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas</title>
+    <link rel="stylesheet" href="../views/style/estadisticas.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        #menu { display: none; list-style: none; padding: 0; }
+        #menu.active { display: block; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1>Estadísticas de la película</h1>
+
+<div style="display:flex; gap:10px;"  id="graficas">
+    <canvas id="graficaPopularidad"></canvas>
+    <canvas id="graficaCalificacion"></canvas>
+    <canvas id="graficaTendencia"></canvas>
+</div>
+
+<button id="regresar">Regresar</button>
+
+<script>
+const id = new URLSearchParams(window.location.search).get('id');
+
+async function cargar() {
+    const res = await fetch(`/api/movies/${id}`);
+    const m = await res.json();
+
+    // Popularidad
+    new Chart(document.getElementById('graficaPopularidad'), {
+    type: 'pie',
+    data: {
+        labels: ['Popularidad', 'Resto'],
+        datasets: [{
+            data: [m.popularidad, 100 - m.popularidad],
+            backgroundColor: ['#b1e6b2', '#42573f']
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 25
+                    },
+                    color: '#ffffff'
+                }
+            }
+        }
+    }
+});
+
+
+    // Calificacin
+    new Chart(document.getElementById('graficaCalificacion'), {
+    type: 'bar',
+    data: {
+        labels: ['Calificación'],
+        datasets: [{
+            label: 'Calificación',
+            data: [m.calificacion],
+            backgroundColor: '#21f3e5'
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                max: 10,
+                beginAtZero: true,
+                ticks: {
+                    font: {
+                        size: 18
+                    },
+                    color: '#000'   // números negros
+                },
+                grid: {
+                    color: '#000'   // rayas  negras
+                }
+            },
+            x: {
+                ticks: {
+                    font: {
+                        size: 18
+                    },
+                    color: '#000'
+                },
+                grid: {
+                    color: '#000'   // rayas negras
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 25
+                    },
+                    color: '#000'
+                }
+            }
+        }
+    }
+});
+
+
+    // Tendencia
+    new Chart(document.getElementById('graficaTendencia'), {
+        type: 'bar',
+        data: {
+            labels: ['Tendencia'],
+            datasets: [{
+                label: 'Tendencia',
+                data: [m.tendencia],
+                backgroundColor: '#FF9800'
+            }]
+        },
+        options: {
+        scales: {
+            y: {
+                max: 10,
+                beginAtZero: true,
+                ticks: {
+                    font: {
+                        size: 18
+                    },
+                    color: '#000'   // números negros
+                },
+                grid: {
+                    color: '#000'   // rayas  negras
+                }
+            },
+            x: {
+                ticks: {
+                    font: {
+                        size: 18
+                    },
+                    color: '#000'
+                },
+                grid: {
+                    color: '#000'   // rayas negras
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 25
+                    },
+                    color: '#000'
+                }
+            }
+        }
+    }
+    });
+}
+
+cargar();
+
+document.getElementById('regresar').onclick = () => {
+    window.location.href = '/peliculas';
+};
+
+    document.getElementById('menu-toggle').addEventListener('click',()=>{
+    const menu=document.getElementById('menu');
+    menu.style.display=menu.style.display==='block'?'none':'block';
+});
+
+</script>
+
+</body>
+</html>

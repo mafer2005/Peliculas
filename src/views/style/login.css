@@ -1,0 +1,94 @@
+body{
+    background-image: url(../imagenes1/20.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+h1{
+    color: rgb(1, 112, 1);
+    font-size: 7rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 2px 2px 5px rgb( 0,0, 0.5);
+    font-weight: 600;
+}
+
+form{
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    padding: 80px;
+    max-width: 480px;
+    width: 100%;
+    text-align: left;
+    backdrop-filter: blur(6px);
+}
+
+label{
+    color: black;
+    font-weight: 20px;
+    margin-top: 12px;
+    display: block;
+    font-size: 30px;
+}
+
+input{
+    width: 100%;
+    padding: 25px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input:focus{
+    outline: 5px solid greenyellow;
+}
+
+button{
+    background-color: rgb(49, 168, 9);
+    border: none;
+    color: rgb(24, 23, 23);
+    padding: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+
+}
+
+#sesion{
+    width: 100%;
+}
+
+button:hover {
+    background-color: #8de187;
+}
+
+
+@media (max-width: 600px) {
+    form {
+        padding: 20px;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    input, button {
+        font-size: 14px;
+    }
+}

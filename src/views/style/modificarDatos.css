@@ -1,0 +1,135 @@
+body{
+    min-height: 100vh;
+    margin: 0;
+    background-image: url(../imagenes1/31.avif);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(0, 126, 0, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow:0 4px 20px rgba(0,0,0, 0.3);
+
+}
+
+.menu-container{
+    position: relative;
+}
+
+.menu-toggle{
+    background:none ;
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#menu{
+    position: absolute;
+    top: 45px;
+    padding: 10px;
+    margin: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 11;
+    list-style: none;
+}
+
+#menu li{
+    margin: 10px 0;
+}
+
+#menu li a{
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#menu li a:hover{
+    background-color: #065f46;
+    color: white;
+}
+
+h1{
+    text-align: center;
+    margin: 30px auto 40px;
+    color: rgb(3, 74, 3);
+    font-size: 4rem;
+    text-shadow: 2px 2px 5px rgb( 0,0, 0.7);
+    letter-spacing: 1px;
+}
+
+#contenedor{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    margin: 0 auto 80px;
+    padding: 60px;
+}
+
+#contenedor p{
+    margin: 10px 0;
+    font-size: 1.5rem;
+}
+
+#contenedor b {
+    color: #d7d7d7;
+}
+
+#contenedor input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+#contenedor input:focus {
+    border: 5px double #79d78a;
+}
+
+#contenedor button{
+    margin-top: 10px;
+    margin-right: 5px;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background-color: #16a34a;
+    color: white;
+}
+
+#contenedor button:hover {
+    background-color: #99dab1;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size: 2.5rem;
+    }
+
+
+#contenedor {
+        padding: 25px;
+    }
+}

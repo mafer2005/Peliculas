@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reparto</title>
+    <link rel="stylesheet" href="/views/style/Actores.css">
+
+    <style>
+        #menu {
+            display: none;
+            list-style: none;
+            padding: 0;
+        }
+        #menu.active {
+            display: block;
+        }
+        .actor {
+            display: inline-block;
+            width: 150px;
+            text-align: center;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <h1>Reparto</h1>
+    
+    <div class="carousel-container">
+        <button class="nav-btn left" onclick="mover(-1)">&#10094;</button>
+        <div class="carousel" id="reparto"></div>
+        <button class="nav-btn right" onclick="mover(1)">&#10095;</button>
+    </div>
+
+<div class="contenedor">
+<button id="regresar">Regresar</button>
+<div>
+
+<script>
+const id = new URLSearchParams(window.location.search).get('id');
+let index=0;
+
+async function cargar() {
+    try {
+        const res = await fetch(`/api/movies/${id}`);
+        const m = await res.json();
+
+        const reparto=document.getElementById('reparto')
+
+        if (!m.actores || m.actores.length === 0) {
+            reparto.innerHTML='<p>No hay actores disponibles</p>';
+            return;
+        }
+
+        reparto.innerHTML=m.actores.map(a => `
+                <div class="actor-card">
+                    ${a.foto ? `<img src="${a.foto}" width="100">` : '<div>No hay foto</div>'}
+                    <p><b>${a.nombre}</b></p>
+                    <p>Personaje:${a.personaje}</p>
+                    <p>Importancia: ${a.importancia}</p>
+                </div>
+            `).join('');
+
+    } catch (error) {
+        console.error(error);
+        alert('Error al cargar reparto');
+    }
+}
+
+    cargar();
+
+    function mover(direccion) {
+    const carrusel = document.querySelector('.carousel');
+    const tarjeta = document.querySelector('.actor-card');//primera
+    if (!tarjeta) return;
+
+    const ancho = tarjeta.offsetWidth + 20;
+    index += direccion;
+
+    const maxIndex = carrusel.children.length - 4;
+    index = Math.max(0, Math.min(index, maxIndex));//limites
+
+    carrusel.style.transform = `translateX(${-index * ancho}px)`;
+}
+
+
+    document.getElementById('regresar').onclick = () => {
+        window.location.href = '/peliculas';
+    };
+
+
+    document.getElementById('menu-toggle').addEventListener('click',()=>{
+    const menu=document.getElementById('menu');
+    menu.style.display=menu.style.display==='block'?'none':'block';
+});
+</script>
+
+</body>
+</html>

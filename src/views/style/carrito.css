@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url(../imagenes1/99.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    
+}
+
+
+h1 {
+    color: rgb(22, 122, 0);
+    font-size: 3.5rem;
+    margin: 40px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+}
+
+h3 {
+    font-size: 30px;
+    color: white;
+    text-align: center;
+}
+
+
+.navbar {
+    background-color: rgba(0, 126, 0, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.menu-container {
+    position: relative;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#menu {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    padding: 15px;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 11;
+    list-style: none;
+}
+
+#menu li {
+    margin: 10px 0;
+}
+
+#menu li a {
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#menu li a:hover {
+    background-color: #065f46;
+    color: white;
+}
+
+
+#lista-carrito {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 30px; 
+}
+
+
+.item-carrito {
+    display: flex;                
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    max-width: 550px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+}
+
+
+.item-carrito img {
+    width: 180px;
+    border-radius: 10px;
+}
+
+
+.item-carrito h4 {
+    color: rgb(240, 242, 244);
+    font-size: 24px;
+    margin: 0;
+}
+
+.item-carrito p {
+    color: rgb(240, 242, 244);
+    font-size: 20px;
+    margin: 15px;
+}
+
+
+.item-carrito1 button {
+    padding: 10px 35px;
+    border-radius: 10px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    margin: 5px 0px;
+}
+
+.item-carrito1 button:hover {
+    background: #a6f897;
+    color: black;
+}
+
+
+button {
+    color: white;
+    background: #2bc410;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 25px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    color: black;
+    background: #d1fae5;
+}

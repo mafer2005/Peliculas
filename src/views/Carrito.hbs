@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="../views/style/carrito.css">
+
+    <style>
+        #menu { display:none; list-style:none; padding:0; }
+        #menu.active { display:block; }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1>Mi carrito</h1>
+
+<div id="lista-carrito"></div>
+
+<h3>Total: $<span id="total">0</span></h3>
+
+<button id="vaciar">Vaciar carrito</button>
+<button id="pagar">Pagar</button>
+
+<script>
+const API = "http://localhost:3000/api";
+
+// MENÚ
+        document.getElementById('menu-toggle').addEventListener('click',()=>{
+        const menu=document.getElementById('menu');
+        menu.style.display=menu.style.display==='block'?'none':'block';
+    });
+
+// CARGAR CARRITO
+async function cargarCarrito() {
+    const userId = localStorage.getItem('userId');
+
+    const res = await fetch(`${API}/verCarrito/${userId}`);
+    const data = await res.json();
+    mostrarCarrito(data);
+}
+
+
+// MOSTRAR
+function mostrarCarrito(data) {
+    const contenedor = document.getElementById("lista-carrito");
+    const total = document.getElementById("total");
+
+    contenedor.innerHTML = "";
+    total.textContent = data.total || 0;
+
+    if (!data.peliculas || data.peliculas.length === 0) {
+        contenedor.innerHTML = "<p>No hay productos en el carrito</p>";
+        return;
+    }
+
+    data.peliculas.forEach(p => {
+        contenedor.innerHTML += `
+            <div class="item-carrito">
+                ${p.poster ? `<img src="${p.poster}" width="80">` : ''}
+                <div ">
+                    <h4>${p.titulo}</h4>
+                    <p>$${p.precio} x ${p.cantidad} = $${p.subtotal}</p>
+                    <button onclick="quitar(${p.id})">−</button>
+                    <button onclick="agregar(${p.id})">+</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// ACCIONES
+async function agregar(idMovie) {
+    const userId = localStorage.getItem('userId');
+
+    await fetch(`${API}/agregarCarrito/${userId}`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ idMovie })
+    });
+
+    cargarCarrito();
+}
+
+async function quitar(idMovie) {
+    const userId = localStorage.getItem('userId');
+
+    await fetch(`${API}/borrarCarrito/${userId}`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ idMovie })
+    });
+
+    cargarCarrito();
+}
+
+
+async function vaciar() {
+    const userId = localStorage.getItem('userId');
+
+    await fetch(`${API}/vaciarCarrito/${userId}`, {
+        method: 'DELETE'
+    });
+
+    cargarCarrito();
+}
+
+document.getElementById("vaciar").onclick = vaciar;
+
+document.getElementById('pagar').addEventListener('click',()=>{
+    window.location.href='/venta'
+})
+
+cargarCarrito();
+</script>
+
+</body>
+</html>

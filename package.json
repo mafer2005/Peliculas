@@ -1,0 +1,22 @@
+{
+  "name": "trabajo_final",
+  "version": "1.0.0",
+  "description": "Aplicacion para peliculas",
+  "license": "ISC",
+  "author": "MFN",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bcrypt": "^6.0.0",
+    "body-parse": "^0.1.0",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.4",
+    "hbs": "^4.2.0",
+    "mongoose": "^9.0.1",
+    "nodemailer": "^7.0.11"
+  }
+}

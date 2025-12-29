@@ -1,0 +1,181 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body{
+    min-height: 100vh;
+    margin: 0;
+    background-image: url(../imagenes1/101.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+h1{
+    color:rgb(5, 136, 0) !important;
+    font-size: 3rem !important;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 50px;
+    
+}
+
+.navbar {
+    background-color: rgba(0, 126, 0, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.menu-container {
+    position: relative;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#menu {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    padding: 15px;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 10px;
+    min-width: 200px; 
+    z-index: 11;
+    list-style: none;
+}
+
+#menu li {
+    margin: 10px 0;
+}
+
+#menu li a {
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#menu li a:hover {
+    background-color: #065f46;
+    color: white;
+}
+
+
+#formPago{
+    display: flex;
+    flex-direction: column;
+    max-width:  550px;
+    width: 100%;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.30);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    margin: 15px auto;
+}
+
+h2{
+    text-align: center;
+    font-size: 30px;
+}
+
+#formPago label{
+    font-size: 20px;
+    text-decoration: bold;
+}
+
+#formPago input{
+    border-radius: 10px;
+    border: none;
+    padding: 12px;
+    background-color: rgb(218, 214, 214);
+}
+
+#formPago input:focus{
+    box-shadow: 0 0 0 5px rgba(5, 241, 100, 0.6);
+    background: white;
+}
+
+#formPago button:hover{
+    background: #d1fae5;
+    border: none;
+    color: black;
+}
+
+#atras {
+    display: block;
+    margin: 40px auto;
+    padding: 14px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+#atras:hover {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: black;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+#atras:active {
+    transform: scale(0.97);
+}
+
+
+.pelicula-item img{
+    width: 200px;
+    margin: 20px;
+    border: none;
+    border-radius: 10px;
+}
+
+.pelicula-item strong{
+    font-size: 25px;
+}
+
+h3{
+    margin: 15rem ;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.pelicula-item{
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+
+}
+.info{
+    display: flex;
+    flex-direction: column;
+    margin-top: 70px;
+    
+}
+
+.detalle{
+    font-size: 20px;
+}
+

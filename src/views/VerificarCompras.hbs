@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis compras</title>
+    <link rel="stylesheet" href="../views/style/verificar.css">
+    <style>
+        #menu { display: none; list-style: none; padding: 0; }
+        #menu.active { display: block; }
+        .compra {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1>Verificación de compras</h1>
+<div id="contenedor"></div>
+
+<script>
+    // 
+    const idUsuario = localStorage.getItem('userId');
+
+    if (!idUsuario) {
+        alert('Usuario no autenticado');
+        window.location.href = '/login';
+    }
+
+    const API = `/api/verCompras/${idUsuario}`;
+
+    async function cargarCompras() {
+        try {
+            const res = await fetch(API);
+            const data = await res.json();
+
+            const contenedor = document.getElementById("contenedor");
+            contenedor.innerHTML = "";
+
+            if (!data.compras || data.compras.length === 0) {
+                contenedor.innerHTML = "<p>No hay compras registradas.</p>";
+                return;
+            }
+
+            data.compras.forEach(v => {
+                const div = document.createElement("div");
+                div.classList.add("compra");
+                let peliculasHTML = "";
+                v.peliculas.forEach(p => {
+                    peliculasHTML += `
+                    <div id="info1">
+                        <div class="pelicula">
+                        <img src="${p.poster}">
+                        </div>
+                        <div class="pelicula-info">
+                            <strong>${p.titulo}</strong>
+                            <span>${p.cantidad} x $${p.precio}</span>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                div.innerHTML = `
+                    
+                    <p>Total: $${v.total}</p>
+                    ${peliculasHTML}
+                    <p>Estado: <strong>${v.estado}</strong></p>
+                    <div id="botones">
+                    <button onclick="actualizarEstado('${v.ventaId}', 'Entregado')">
+                        Marcar Entregado
+                    </button>
+
+                    <button onclick="actualizarEstado('${v.ventaId}', 'No entregado')">
+                        Marcar No Entregado
+                    </button>
+                    </div>
+            
+
+                    
+                `;
+                contenedor.appendChild(div);
+            });
+
+        } catch (error) {
+            console.error(error);
+            alert('Error al cargar compras');
+        }
+    }
+
+    
+    async function actualizarEstado(idVenta, nuevoEstado) {
+    try {
+        const res = await fetch(`/api/venta/estado/${idVenta}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ estado: nuevoEstado })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                alert(data.error || 'Error al actualizar el estado');
+                return;
+            }
+
+            alert(data.mensaje);
+            cargarCompras();
+
+        } catch (error) {
+            console.error(error);
+            alert('Error de conexión con el servidor');
+        }
+    }
+
+
+        document.getElementById('menu-toggle').addEventListener('click',()=>{
+        const menu=document.getElementById('menu');
+        menu.style.display=menu.style.display==='block'?'none':'block';
+    });
+
+    cargarCompras();
+    
+</script>
+
+</body>
+</html>
+
+
+
+
+                    
+                

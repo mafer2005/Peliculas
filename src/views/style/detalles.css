@@ -1,0 +1,127 @@
+body{
+    min-height: 100vh;
+    margin: 0;
+    background-image: url(../imagenes1/60.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.navbar{
+    background-color: rgba(0, 126, 0, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    backdrop-filter: blur(10px);
+    padding: 1rem 1rem;
+    box-shadow: 0 4px 2px rgba(0,0,0, 0.3);
+}
+
+.menu-container{
+    position: relative;
+}
+
+.menu-toggle{
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+#menu{
+    position: absolute;
+    top: 45px;
+    padding: 10px;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 10px;
+    min-width: 200;
+    z-index: 11;
+    list-style: none;
+}
+
+#menu li{
+    margin: 10px 0;
+}
+
+#menu li a{
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#menu li a:hover{
+    background-color: #065f46;
+    color: white;
+}
+
+h1{
+    text-align: center;
+    margin: 30px auto 40px;
+    color: rgb(28, 141, 6);
+    font-size: 4rem;
+    text-shadow: 2px 2px 5px rgb(0,0,0.7);
+    letter-spacing: 1px;
+}
+
+#info{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    margin: 0 auto 80px;
+    padding: 50px;
+}
+
+#info h2{
+    color: white;
+    text-align: center;
+    font-size: 32px;
+    padding: 0;
+    margin: 5px;
+}
+
+#info p{
+    font-size: 18px;
+    color: black;
+}
+
+#info img{
+    border-radius: 6px;
+    display: block;
+    margin: 10px auto;
+    max-width:250px;
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+button{
+    color:white;
+    background: rgb(103, 171, 0);
+    padding: 18px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 20px;
+
+}
+
+.contenedor {
+    display: flex;
+    justify-content: flex-end; 
+    margin: 50px;
+}
+
+
+button:hover{
+    background: #5bca91;
+}
+

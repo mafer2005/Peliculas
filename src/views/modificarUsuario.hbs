@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Datos</title>
+    <link rel="stylesheet" href="../views/style/modificarDatos.css">
+</head>
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+
+<h1>Modificar datos</h1>
+
+<div id="contenedor">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        alert('No has iniciado sesión');
+        window.location.href = '/login';
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:3000/api/datosUsuario/${userId}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || 'Error al obtener datos');
+            return;
+        }
+
+        const contenedor = document.getElementById('contenedor');
+        contenedor.innerHTML = `
+            ${crearCampo('Nombre', data.Nombre)}
+            ${crearCampo('Apellidos', data.Apellidos)}
+            ${crearCampo('Edad', data.Edad)}
+            ${crearCampo('Celular', data.Celular)}
+            ${crearCampo('Correo', data.Correo)}
+        `;
+
+    } catch (error) {
+        console.error(error);
+        alert('Error de conexión');
+    }
+});
+
+function crearCampo(campo, valor) {
+    return `
+        <p>
+            <b>${campo}:</b>
+            <span id="valor-${campo}">${valor}</span>
+            <button onclick="mostrarEditar('${campo}')">Editar</button>
+        </p>
+
+        <div id="editar-${campo}" style="display:none">
+            <input type="text" id="input-${campo}" value="${valor}">
+            <button onclick="guardarCambios('${campo}')">Guardar</button>
+            <button onclick="cancelarEdicion('${campo}')">Cancelar</button>
+        </div>
+    `;
+}
+
+function mostrarEditar(campo) {
+    document.getElementById(`editar-${campo}`).style.display = 'block';
+}
+
+function cancelarEdicion(campo) {
+    document.getElementById(`editar-${campo}`).style.display = 'none';
+}
+
+async function guardarCambios(campo) {
+    const nuevoValor = document.getElementById(`input-${campo}`).value;
+    const userId = localStorage.getItem('userId');
+
+    try {
+        const response = await fetch(`http://localhost:3000/api/modificarUsuario/${userId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ [campo]: nuevoValor })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || 'Error al modificar');
+            return;
+        }
+
+        document.getElementById(`valor-${campo}`).textContent = nuevoValor;
+        document.getElementById(`input-${campo}`).value = nuevoValor;
+        cancelarEdicion(campo);
+
+        alert('Dato actualizado');
+
+    } catch (error) {
+        console.error(error);
+        alert('Error de conexión');
+    }
+}
+
+// menú
+document.getElementById('menu-toggle').addEventListener('click', () => {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    cargarPeliculas({});
+});
+</script>
+
+</body>
+</html>

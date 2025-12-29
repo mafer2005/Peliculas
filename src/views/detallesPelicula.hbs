@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información</title>
+    <link rel="stylesheet" href="../views/style/detalles.css">
+
+    <style>
+        #menu {
+            display: none;
+            list-style: none;
+            padding: 0;
+        }
+        #menu.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar ">
+    <div class="menu-container">
+        <button id="menu-toggle" class="menu-toggle">☰ Menú</button>
+        <ul id="menu" style="display:none">
+            <li><a href="/peliculas">Películas</a></li>
+            <li><a href="/formulario">Formulario</a></li>
+            <li><a href="/modificar">Modificar datos</a></li>
+            <li><a href="/carrito">Carrito</a></li>
+            <li><a href="/perfil">Perfil</a></li>
+            <li><a href="/compras">Mis compras</a></li>
+            <li><a href="/login">Salir</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1>Información</h1>
+<div id="info"></div>
+
+<div class="contenedor">
+<button id="regresar">Regresar</button>
+<div>
+
+<script>
+const id = new URLSearchParams(window.location.search).get('id');
+
+async function cargar(){
+    try {
+        const res = await fetch(`http://localhost:3000/api/movies/${id}`);
+        const m = await res.json();
+
+        if(!res.ok){
+            alert(m.error || 'Error al cargar película');
+            return;
+        }
+
+        const paises = Array.isArray(m.pais_produccion)
+            ? m.pais_produccion.map(p => p.name).join(', ')
+            : m.pais_produccion || 'No disponible';
+
+        document.getElementById('info').innerHTML = `
+            <h2>${m.titulo}</h2>
+            ${m.poster ? `<img src="${m.poster}" width="200">` : ''}
+            <p>${m.descripcion || 'Sin descripción'}</p>
+            <p><b>Fecha estreno:</b> ${m.fecha_estreno || 'N/A'}</p>
+            <p><b>Idioma:</b> ${m.idioma_original || 'N/A'}</p>
+            <p><b>País:</b> ${paises}</p>
+            <p><b>Presupuesto:</b> $${m.presupuesto || 'N/A'}</p>
+            <p><b>Recaudación:</b> $${m.recaudacion || 'N/A'}</p>
+        `;
+    } catch (error) {
+        console.error(error);
+        alert('Error de conexión');
+    }
+}
+
+cargar();
+
+document.getElementById('regresar').onclick = () => {
+    window.location.href = '/peliculas';
+};
+
+document.getElementById('menu-toggle').addEventListener('click',()=>{
+    const menu=document.getElementById('menu');
+    menu.style.display=menu.style.display==='block'?'none':'block';
+});
+</script>
+
+</body>
+</html>

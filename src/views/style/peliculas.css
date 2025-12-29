@@ -1,0 +1,255 @@
+
+* {
+    box-sizing: border-box;
+}
+
+
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(19, 86, 24);
+    color: white;
+    overflow-x: hidden;
+}
+
+
+
+#particles-js{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(1, 154, 1, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+
+.menu-container{
+    position: relative;
+}
+
+.menu-toggle{
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#menu{
+    position: absolute;
+    top: 45px;
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 11;
+}
+
+#menu li{
+    margin: 8px 0;
+}
+
+#menu li a{
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+#menu li a:hover{
+    background-color: #065f46;
+    color: white;
+}
+
+/* HERO */
+.hero{
+    position: relative;
+    z-index: 2;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1{
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #010f06, #031209);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* TITULOS */
+h1{
+    z-index: 2;
+    text-align: center;
+    color: #e0f6e9;
+    font-size: 40px;
+}
+
+/* FORMULARIO */
+#filtros{
+    z-index: 2;
+    max-width: 600px;
+    margin: 20px ;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#filtros label{
+    font-size: 25px;
+    font-weight: bold;
+
+}
+
+#filtros input{
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    max-width: 600px;
+    width: 100%;
+}
+
+#filtros button{
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 200px;
+}
+
+
+
+#filtros button[type="submit"]{
+    background-color: #22c55e;
+    color: black;
+}
+
+#filtros button[type="submit"]:hover{
+    background-color: #a7f3c3;
+    color: black;
+}
+
+#filtros #limpiar{
+    background-color: #088f0d;
+    color: white;
+}
+
+#filtros #limpiar:hover{
+    background-color: #5fcf8c;
+    color: white;
+}
+
+/* LISTA DE PELÍCULAS */
+
+#lista-peliculas{
+    display: flex;
+    flex-wrap: wrap;              
+    gap: 30px;  
+    justify-content: center;                 
+    margin: 40px auto;
+    padding: 20px 20px;
+
+}
+
+#lista-peliculas div{
+    background: rgba(0,0,0,0.65);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 620px;          
+    max-width: 100%;
+    transition: none;
+}
+
+#lista-peliculas h3{
+    text-align: center;
+    margin-top: 0 ;
+    font-size: 30px;
+
+}
+
+#lista-peliculas{
+    font-size: 20px
+}
+
+#lista-peliculas img{
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px auto;
+    display: block;
+}
+
+
+
+#lista-peliculas button{
+    background-color: #22c55e;
+    border: none;
+    padding: 15px 15px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px ;
+}
+
+#lista-peliculas button:hover{
+    background-color: #86efac;
+}
+
+/*no tapa*/
+#particles-js{
+    pointer-events: none;
+}
+
+.links{
+    margin-top: 15px;
+    text-align: center;
+}
+
+.links a{
+    display: inline;
+    color: #a7f3d0;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.links a:hover{
+    color: white;
+}
+
+
+
+
+
+
+hr{
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 40px 0;
+}
+
+
